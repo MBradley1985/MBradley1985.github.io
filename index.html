@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michael Bradley</title>
+<meta name="description" content="Michael Bradley, PhD student in astronomy at Swinburne University of Technology. SAGE26, galaxy formation and high-redshift galactic fountains.">
+<meta property="og:title" content="Michael Bradley">
+<meta property="og:description" content="SAGE26, galaxy formation and high-redshift galactic fountains.">
+<meta property="og:image" content="https://mbradley1985.github.io/images/fountain_poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <video src="images/flythrough.mp4" poster="images/flythrough.jpg" autoplay muted loop playsinline aria-label="A flight through a SAGE26 model universe into a galaxy cluster and back"></video>
+  <nav aria-label="Main">
+    <a href="#haloes">Haloes to galaxies</a>
+    <a href="#research">Research</a>
+    <a href="#sage26">SAGE26</a>
+    <a href="#tools">Tools</a>
+    <a href="#papers">Papers</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="intro">
+    <h1>Michael Bradley</h1>
+    <p>I build model universes to work out how galaxies form. PhD student in astronomy at Swinburne University of Technology.</p>
+    <button class="motion" type="button">Pause motion</button>
+  </div>
+</header>
+
+<main>
+  <section id="haloes">
+    <div class="text">
+      <h2>It starts with dark matter</h2>
+      <p>Dark matter collapses into haloes, strung along a cosmic web. Gas falls into them, cools and forms stars. Drag the slider to fill the haloes with galaxies.</p>
+    </div>
+    <div class="reveal" style="--x:50%">
+      <img src="images/z63.jpg" alt="The same haloes with galaxies shining inside them">
+      <img class="top" src="images/haloes.jpg" alt="Dark matter haloes tracing a faint cosmic web">
+      <span class="tag left">Dark matter haloes</span><span class="tag right">With SAGE26 galaxies</span>
+      <input id="reveal" type="range" min="0" max="100" value="50" aria-label="Reveal galaxies inside the dark matter haloes">
+    </div>
+    <div class="pair">
+      <figure>
+        <img src="images/cluster.jpg" alt="A bright central galaxy surrounded by many smaller ones" loading="lazy">
+        <figcaption><strong>The biggest halo in the box.</strong> 1.3 × 10<sup>14</sup> solar masses, holding 67 galaxies heavier than 10<sup>8</sup> solar masses.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/spiral0.jpg" alt="A spiral galaxy with a golden core and blue arms" loading="lazy">
+        <figcaption><strong>A spiral galaxy.</strong> 34 billion solar masses of stars in a halo about 20 times heavier, forming 12 more each year.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="research" class="wide">
+    <div class="fountain">
+      <video src="images/fountain.mp4" poster="images/fountain_poster.jpg" autoplay muted loop playsinline aria-label="A young galaxy turning inside blue halo gas, with red winds above and below its disc"></video>
+      <div class="over">
+        <h2>Galactic fountains in the early Universe</h2>
+        <p>Young galaxies live fast. Gas pours in from the halo, stars form in a rush, and supernovae throw much of that gas back out. Some of it escapes. Some rains down and starts again.</p>
+        <p>I want to know how this cycle works at high redshift, when galaxies were small, gas-rich and growing quickly.</p>
+      </div>
+    </div>
+    <ol class="cycle">
+      <li><h3>Gas accretion</h3><p>Halo gas, in blue, feeds the disc.</p></li>
+      <li><h3>Star formation</h3><p>This galaxy forms 37 solar masses of stars a year.</p></li>
+      <li><h3>Supernova outflows</h3><p>Winds, in red, drive out 212 solar masses a year, almost six times as much.</p></li>
+    </ol>
+    <p class="note">A SAGE26 galaxy at redshift 4.2, when the Universe was about 1.5 billion years old. ViSAGE draws the gas from the model's masses and rates.</p>
+  </section>
+
+  <section id="sage26">
+    <div class="text">
+      <h2>SAGE26</h2>
+      <p>SAGE26 is the model behind everything on this page. It takes the dark matter haloes from a simulation and works out the galaxies inside them: their gas, stars, black holes and winds. It is open source, written in C, and fast enough to run on a laptop.</p>
+      <p class="links"><a href="https://github.com/MBradley1985/SAGE26">Code</a> <a href="https://sage26.readthedocs.io/en/latest/">Documentation</a> <a href="https://doi.org/10.5281/zenodo.24966616">DOI 10.5281/zenodo.24966616</a></p>
+    </div>
+
+    <figure class="time">
+      <div class="frames"></div>
+      <div class="dial"><output for="redshift"></output><input id="redshift" type="range" min="0" max="7" value="7" aria-label="Redshift"></div>
+      <figcaption>Drag through cosmic time. The same region of one SAGE26 universe, from redshift 7.3 to today.</figcaption>
+    </figure>
+
+    <h3 class="sub">What is new in SAGE26</h3>
+    <dl class="physics">
+      <div><dt>Halo gas in two regimes</dt><dd>Cold flows feed small haloes. Hot atmospheres cool slowly in large ones.</dd></div>
+      <div><dt>Feedback-free bursts</dt><dd>A route to the massive early galaxies seen by JWST.</dd></div>
+      <div><dt>Stars from molecular gas</dt><dd>Star formation follows H<sub>2</sub>, with several recipes to choose from.</dd></div>
+      <div><dt>Evolving supernova feedback</dt><dd>Winds that depend on halo velocity and redshift.</dd></div>
+      <div><dt>Bulges through time</dt><dd>Sizes tracked for bulges built by mergers and by unstable discs.</dd></div>
+      <div><dt>Discs, dust and light</dt><dd>Optional layers for radial structure, dust and spectra.</dd></div>
+    </dl>
+
+    <figure class="box">
+      <canvas id="box" tabindex="0" role="img" aria-label="Interactive 3D box of simulated haloes and galaxies. Use the arrow keys to turn it and plus or minus to zoom."></canvas>
+      <div class="controls">
+        <label><input type="checkbox" id="show-h" checked> Dark matter haloes</label>
+        <label><input type="checkbox" id="show-g" checked> Galaxies</label>
+        <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+        <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+      </div>
+      <figcaption>Turn a SAGE26 universe in your hands: 18,687 galaxies and 30,707 haloes, 86 megaparsecs across. Blue galaxies are forming stars quickly; red ones have all but stopped.</figcaption>
+    </figure>
+  </section>
+
+  <section id="tools">
+    <div class="text">
+      <h2>Tools that extend SAGE26</h2>
+    </div>
+    <div class="pair">
+      <article>
+        <h3>SAGEswarm</h3>
+        <p>Tunes the model. A swarm of SAGE runs searches the parameter space together for the best match to observed galaxies.</p>
+        <p class="links"><a href="https://github.com/MBradley1985/SAGEswarm">Code</a></p>
+      </article>
+      <article>
+        <h3>LightSAGE</h3>
+        <p>Turns a model box into a lightcone, the view a telescope would have. This is the build ViSAGE uses, based on <a href="https://github.com/sage-home/sage-lightcone">sage-lightcone</a>.</p>
+        <p class="links"><a href="https://github.com/MBradley1985/LightSAGE">Code</a></p>
+      </article>
+    </div>
+    <article class="feature">
+      <img src="images/visage.jpg" alt="The ViSAGE interface showing a spiral galaxy and its properties" loading="lazy">
+      <div>
+        <h3>ViSAGE brings it together</h3>
+        <p>Run SAGE26, tune it with SAGEswarm, build lightcones with LightSAGE, then fly through the results in your browser. Every image on this page was made with ViSAGE, except the 3D box, which plots a SAGE26 catalogue live.</p>
+        <pre><code>pip install sage-viewer</code></pre>
+        <p class="links"><a href="https://mbradley1985.github.io/ViSAGE/">Documentation</a> <a href="https://github.com/MBradley1985/ViSAGE">Code</a> <a href="https://doi.org/10.5281/zenodo.25119475">DOI 10.5281/zenodo.25119475</a></p>
+      </div>
+    </article>
+  </section>
+
+  <section id="papers" class="papers">
+    <h2>Papers</h2>
+    <!-- Copy an <article> for each new paper, newest first -->
+    <article>
+      <h3><a href="https://arxiv.org/abs/2612.10074">SAGE26 Paper II: Modelling JWST observations with highly-efficient star-forming galaxies</a></h3>
+      <p>Bradley, Croton, Dutta Chowdhury and Mostoghiu Paun, 2026. arXiv:2612.10074</p>
+    </article>
+    <article>
+      <h3><a href="https://arxiv.org/abs/2610.09564">SAGE26 Paper I: Modelling the baryon cycle from cosmic dawn to the present day</a></h3>
+      <p>Bradley, Croton, Mostoghiu Paun, Dutta Chowdhury and Willingham, 2026. arXiv:2610.09564</p>
+    </article>
+  </section>
+</main>
+
+<footer id="contact">
+  <img src="images/lightcone.jpg" alt="A cone of simulated galaxies widening with distance" loading="lazy">
+  <div>
+    <h2>Get in touch</h2>
+    <p>Questions about the models, or want to use them?</p>
+    <p class="links"><a href="https://github.com/MBradley1985">GitHub</a> <a href="https://orcid.org/0009-0005-8465-2472">ORCID 0009-0005-8465-2472</a></p>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
